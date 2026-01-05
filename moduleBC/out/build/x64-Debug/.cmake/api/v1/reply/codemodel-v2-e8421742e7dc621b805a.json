@@ -1,0 +1,87 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"jsonFile" : "directory-.-Debug-d0094a50bb2071803777.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.10"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3
+					]
+				}
+			],
+			"name" : "Debug",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "ProxyServer",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "moduleB::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-moduleB-Debug-27743be5bb3ee2957985.json",
+					"name" : "moduleB",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "moduleC::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-moduleC-Debug-42e463e41af8fbdaeb15.json",
+					"name" : "moduleC",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "protocol::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-protocol-Debug-008c81ab5f64c2469caa.json",
+					"name" : "protocol",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "proxy_server::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-proxy_server-Debug-da26ac1d49ff673cdbd4.json",
+					"name" : "proxy_server",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "E:/Desktop/moduleBC/out/build/x64-Debug",
+		"source" : "E:/Desktop/moduleBC"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 6
+	}
+}

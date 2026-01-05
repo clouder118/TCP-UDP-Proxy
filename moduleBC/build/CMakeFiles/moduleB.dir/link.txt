@@ -1,0 +1,2 @@
+/usr/bin/ar qc libmoduleB.a  CMakeFiles/moduleB.dir/src/moduleB/backend.o CMakeFiles/moduleB.dir/src/moduleB/load_balance.o CMakeFiles/moduleB.dir/src/moduleB/proxy_interface.o
+/usr/bin/ranlib libmoduleB.a

@@ -1,0 +1,6 @@
+# ninja log v5
+34	469	7891460664822732	CMakeFiles/moduleC.dir/src/protocol/RequestModifier.cpp.obj	bf2f826d7403dce0
+27	648	7891460666593093	CMakeFiles/moduleC.dir/src/protocol/HTTP1Handler.cpp.obj	2a921faad386ac06
+60	307	7891464492282012	CMakeFiles/proxy_server.dir/src/main.cpp.obj	d2a8ea6623ea83e0
+50	465	7891464493860478	CMakeFiles/protocol.dir/src/protocol/RequestModifier.cpp.obj	f0365d3a5b29f180
+44	625	7891464495419664	CMakeFiles/protocol.dir/src/protocol/HTTP1Handler.cpp.obj	1f2d8dd1d6740ec

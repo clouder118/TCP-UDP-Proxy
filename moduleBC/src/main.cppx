@@ -1,0 +1,8 @@
+#include "moduleC/moduleC.h"
+#include <cstring>
+
+int main() {
+    const char* req = "hello";
+    moduleC_handle_request(1, req, strlen(req));
+    return 0;
+}

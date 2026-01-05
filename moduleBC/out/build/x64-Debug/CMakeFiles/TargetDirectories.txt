@@ -1,0 +1,6 @@
+E:/Desktop/moduleBC/out/build/x64-Debug/CMakeFiles/moduleB.dir
+E:/Desktop/moduleBC/out/build/x64-Debug/CMakeFiles/protocol.dir
+E:/Desktop/moduleBC/out/build/x64-Debug/CMakeFiles/moduleC.dir
+E:/Desktop/moduleBC/out/build/x64-Debug/CMakeFiles/proxy_server.dir
+E:/Desktop/moduleBC/out/build/x64-Debug/CMakeFiles/edit_cache.dir
+E:/Desktop/moduleBC/out/build/x64-Debug/CMakeFiles/rebuild_cache.dir

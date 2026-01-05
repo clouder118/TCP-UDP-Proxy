@@ -1,0 +1,515 @@
+[INFO] Memory pool init success
+[INFO] Create socket success, listen_fd=3
+[INFO] Bind port 8080 success
+[INFO] Listen on port 8080 success
+[INFO] Epoll engine init success, epoll_fd=4
+[INFO] io_uring engine init success
+[INFO] Add fd=3 to epoll success
+[INFO] Monitor module init success
+[INFO] Monitor dashboard available at http://localhost:8081
+[INFO] Proxy server start (io_uring mode), port: 8080
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 12 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 9 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 9 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 9 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 9 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 9 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 9 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 9 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 9 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 9 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 10 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected
+[INFO] New client connected, fd=6, ip=127.0.0.1
+[INFO] Client 127.0.0.1 (fd=6) passed security check
+[INFO] Add fd=6 to epoll success
+[INFO] Client fd=6 recv: 11 bytes, forwarded by moduleC
+[INFO] Client fd=6 disconnected

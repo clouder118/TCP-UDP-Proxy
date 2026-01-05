@@ -1,0 +1,1 @@
+/usr/bin/c++    -rdynamic CMakeFiles/moduleBC.dir/src/main.o CMakeFiles/moduleBC.dir/src/moduleC/moduleC.o  -o moduleBC   -L/home/clouder/tcp服务器/moduleBC/build  libmoduleB.a -lpthread 

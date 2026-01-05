@@ -1,0 +1,40 @@
+#IncludeRegexLine: ^[ 	]*[#%][ 	]*(include|import)[ 	]*[<"]([^">]+)([">])
+
+#IncludeRegexScan: ^.*$
+
+#IncludeRegexComplain: ^$
+
+#IncludeRegexTransform: 
+
+../include/common/request.h
+
+/home/clouder/tcp服务器/moduleBC/src/main.cpp
+moduleC/moduleC.h
+/home/clouder/tcp服务器/moduleBC/src/moduleC/moduleC.h
+cstring
+-
+
+/home/clouder/tcp服务器/moduleBC/src/moduleB/proxy_interface.h
+common/request.h
+/home/clouder/tcp服务器/moduleBC/src/moduleB/common/request.h
+stdint.h
+-
+
+/home/clouder/tcp服务器/moduleBC/src/moduleC/moduleC.cpp
+moduleC.h
+/home/clouder/tcp服务器/moduleBC/src/moduleC/moduleC.h
+../moduleB/proxy_interface.h
+/home/clouder/tcp服务器/moduleBC/src/moduleB/proxy_interface.h
+iostream
+-
+cstring
+-
+unistd.h
+-
+arpa/inet.h
+-
+sys/socket.h
+-
+
+/home/clouder/tcp服务器/moduleBC/src/moduleC/moduleC.h
+
