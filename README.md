@@ -1,321 +1,319 @@
-TCP/UDP代理服务器项目README
+# TCP/UDP Proxy Server Project README
 
-一、项目概述
+## 1. Project Overview
 
-本项目是一款基于Linux的高性能TCP/UDP代理服务器，核心支持epoll、select/poll、io_uring三种IO模型，可动态切换模型以适配不同并发场景。服务器具备多客户端并发连接、数据实时回显、长连接保持、大文件传输等核心能力，经过并发压力测试、稳定性测试验证，可作为基础代理模块与其他业务模块集成。
+This project is a high-performance TCP/UDP proxy server based on Linux. It supports three I/O models: epoll, select/poll, and io_uring, and can dynamically switch models to adapt to different concurrency scenarios. The server has core capabilities such as multi-client concurrent connections, real-time data echo, long connection maintenance, and large file transmission. It has been validated through concurrent stress testing and stability testing, and can serve as a basic proxy module integrated with other business modules.
 
-### 核心特性
+### Core Features
 
-- IO模型可配置：支持epoll（高并发首选）、select/poll（兼容性强）、io_uring（高性能新特性）
+- Configurable I/O Model: Supports epoll (high concurrency preferred), select/poll (strong compatibility), io_uring (high-performance new feature)
 
-- 并发能力：支持100+客户端同时连接，无连接丢失或数据截断
+- Concurrency Capability: Supports 100+ clients connecting simultaneously, with no connection loss or data truncation
 
-- 数据处理：支持小数据包高频传输、MB级大文件完整传输，数据回显无丢失
+- Data Processing: Supports high-frequency transmission of small data packets, complete transmission of MB-level large files, and data echo without loss
 
-- 稳定性：支持长连接保持（持续5分钟以上），无内存泄漏、无崩溃
+- Stability: Supports long connection maintenance (over 5 minutes), no memory leaks, no crashes
 
-- 可扩展性：模块化设计，IO引擎与业务逻辑解耦，便于集成其他代理业务
+- Extensibility: Modular design, I/O engine decoupled from business logic, easy to integrate other proxy services
 
-二、环境依赖
+## 2. Environment Dependencies
 
-2.1 系统环境
+### 2.1 System Environment
 
-- 操作系统：Linux（Ubuntu/Debian/CentOS 7+）
+- Operating System: Linux (Ubuntu/Debian/CentOS 7+)
 
-- 内核版本：≥3.9（io_uring模型需内核≥5.1）
+- Kernel Version: ≥3.9 (io_uring model requires kernel ≥5.1)
 
-- 网络：支持TCP协议，默认监听8080端口
+- Network: Supports TCP protocol, listens on port 8080 by default
 
-2.2 编译依赖
+### 2.2 Build Dependencies
 
-- CMake ≥3.10（构建工具）
+- CMake ≥3.10 (build tool)
 
-- GCC/G++ ≥7.0（C++11及以上标准）
+- GCC/G++ ≥7.0 (C++11 or higher standard)
 
-- 基础工具包：util-linux（含nc、ulimit等命令）
+- Basic tool package: util-linux (includes commands like nc, ulimit)
 
-2.3 依赖安装命令
+### 2.3 Dependency Installation Commands
 
+```bash
 # Ubuntu/Debian
 sudo apt update && sudo apt install -y cmake gcc g++ util-linux net-tools
 
 # CentOS/RHEL
 sudo yum install -y cmake gcc gcc-c++ util-linux net-tools
+```
 
-三、项目结构
+## 3. Project Structure
 
+```
 tcp_udp_proxy_moduleA/
-├── include/                  # 头文件目录
-│   ├── io_engine/            # IO引擎头文件
-│   │   ├── io_engine.h       # IO引擎基类
-│   │   ├── epoll_io.h        # epoll模型实现头文件
-│   │   ├── select_poll_io.h  # select/poll模型实现头文件
-│   │   └── io_uring_io.h     # io_uring模型实现头文件
-│   ├── common/               # 公共头文件
-│   │   └── log.h             # 日志模块头文件
-│   └── memory/               # 内存池头文件
+├── include/                  # Header files directory
+│   ├── io_engine/            # I/O engine header files
+│   │   ├── io_engine.h       # I/O engine base class
+│   │   ├── epoll_io.h        # Epoll model implementation header file
+│   │   ├── select_poll_io.h  # Select/poll model implementation header file
+│   │   └── io_uring_io.h     # Io_uring model implementation header file
+│   ├── common/               # Common header files
+│   │   └── log.h             # Log module header file
+│   └── memory/               # Memory pool header files
 │       └── memory_pool.h
-├── src/                      # 源码目录
-│   ├── io_engine/            # IO引擎实现
-│   │   ├── io_engine.cpp     # IO引擎工厂（创建具体IO模型）
-│   │   ├── epoll_io.cpp      # epoll模型核心实现
-│   │   ├── select_poll_io.cpp# select/poll模型核心实现
-│   │   └── io_uring_io.cpp   # io_uring模型核心实现
-│   ├── common/               # 公共模块实现
-│   │   └── log.cpp           # 日志模块实现
-│   ├── memory/               # 内存池实现
+├── src/                      # Source code directory
+│   ├── io_engine/            # I/O engine implementation
+│   │   ├── io_engine.cpp     # I/O engine factory (create specific I/O model)
+│   │   ├── epoll_io.cpp      # Epoll model core implementation
+│   │   ├── select_poll_io.cpp# Select/poll model core implementation
+│   │   └── io_uring_io.cpp   # Io_uring model core implementation
+│   ├── common/               # Common module implementation
+│   │   └── log.cpp           # Log module implementation
+│   ├── memory/               # Memory pool implementation
 │   │   └── memory_pool.cpp
-│   └── main.cpp              # 服务器入口（初始化+事件循环）
-├── test/                     # 测试脚本目录（含3个核心测试脚本）
-│   ├── test_multi_conn.sh    # 多客户端并发连接测试
-│   ├── test_high_concurrency.sh # 高并发小数据传输测试
-│   └── test_big_file.sh      # 大文件传输测试
-├── build/                    # 编译输出目录（需手动创建）
-└── README.md                 # 项目说明文档（本文档）
+│   └── main.cpp              # Server entry (initialization + event loop)
+├── test/                     # Test script directory (contains 3 core test scripts)
+│   ├── test_multi_conn.sh    # Multi-client concurrent connection test
+│   ├── test_high_concurrency.sh # High concurrency small data transmission test
+│   └── test_big_file.sh      # Large file transmission test
+├── build/                    # Build output directory (needs to be created manually)
+└── README.md                 # Project documentation (this document)
+```
 
-四、编译与启动步骤
+## 4. Build and Startup Steps
 
-4.1 编译流程
+### 4.1 Build Process
 
-# 1. 进入项目根目录
+```bash
+# 1. Enter project root directory
 cd tcp_udp_proxy_moduleA
 
-# 2. 创建build目录（编译产物输出目录）
+# 2. Create build directory (build output directory)
 mkdir -p build && cd build
 
-# 3. 临时提升系统资源限制（避免并发连接时文件描述符不足）
-ulimit -n 10240  # 临时提升当前终端的文件描述符上限
-sudo sysctl -w net.core.somaxconn=2048  # 提升TCP监听队列上限
+# 3. Temporarily increase system resource limits (to avoid file descriptor shortage during concurrent connections)
+ulimit -n 10240  # Temporarily increase file descriptor limit for current terminal
+sudo sysctl -w net.core.somaxconn=2048  # Increase TCP listen queue limit
 
-# 4. 生成Makefile
+# 4. Generate Makefile
 cmake ..
 
-# 5. 编译（-j4表示4线程编译，可根据CPU核心数调整）
+# 5. Build (-j4 means 4-thread compilation, can be adjusted according to CPU cores)
 make -j4
+```
 
-4.2 启动服务器
+### 4.2 Start Server
 
-# 编译完成后，在build目录下执行
+```bash
+# After compilation, execute in build directory
 ./proxy_server
+```
 
-# 启动成功日志示例：
+Startup success log example:
+```
 [INFO] Memory pool init success
 [INFO] Create socket success, listen_fd=3
 [INFO] Bind port 8080 success
 [INFO] Listen on port 8080 success
 [INFO] epoll engine init success
 [INFO] Proxy server start (epoll mode), port: 8080
+```
 
-4.3 IO模型切换
+### 4.3 I/O Model Switching
 
-服务器默认使用epoll模型，可通过修改src/main.cpp中的g_selected_model变量切换模型：
+The server uses epoll model by default. You can switch models by modifying the `g_selected_model` variable in `src/main.cpp`:
 
-// src/main.cpp 中修改以下代码（约第20行）
-g_selected_model = IO_MODEL_EPOLL;      // 1. epoll模型（高并发首选）
-// g_selected_model = IO_MODEL_SELECT_POLL; // 2. select/poll模型（兼容性强）
-// g_selected_model = IO_MODEL_IO_URING;   // 3. io_uring模型（需内核≥5.1）
+```cpp
+// Modify the following code in src/main.cpp (around line 20)
+g_selected_model = IO_MODEL_EPOLL;      // 1. Epoll model (high concurrency preferred)
+// g_selected_model = IO_MODEL_SELECT_POLL; // 2. Select/poll model (strong compatibility)
+// g_selected_model = IO_MODEL_IO_URING;   // 3. Io_uring model (requires kernel ≥5.1)
+```
 
-修改后需重新执行make -j4编译生效。
+After modification, re-execute `make -j4` to compile.
 
-五、核心功能测试
+## 5. Core Functionality Tests
 
-测试前需确保服务器已启动（运行./proxy_server），并在项目根目录的test/目录下执行测试脚本。
+Before testing, ensure the server is started (run `./proxy_server`) and execute test scripts in the `test/` directory under the project root.
 
-5.1 多客户端并发连接测试
+### 5.1 Multi-Client Concurrent Connection Test
 
-### 功能：验证服务器同时处理N个客户端连接的能力（默认30个）
+Function: Verify the server's ability to handle N client connections simultaneously (default 30)
 
-# 进入测试脚本目录
+```bash
+# Enter test script directory
 cd test
 
-# 加执行权限
+# Add execute permission
 chmod +x test_multi_conn.sh
 
-# 执行测试（可修改脚本中COUNT变量调整客户端数量，支持100+）
+# Execute test (can modify COUNT variable in script to adjust number of clients, supports 100+)
 ./test_multi_conn.sh
+```
 
-# 测试成功输出示例：
-===== 多客户端连接测试结果 =====
-📈 总客户端数：30
-✅ 成功数：30
-❌ 失败数：0
+Test success output example:
+```
+===== Multi-client Connection Test Results =====
+📈 Total clients: 30
+✅ Success: 30
+❌ Failure: 0
 --------------------------------
-成功列表：
+Success list:
 Client 1: connect test
 Client 2: connect test
 ...
 Client 30: connect test
+```
 
-5.2 高并发小数据传输测试
+### 5.2 High-Concurrency Small Data Transmission Test
 
-### 功能：验证10个客户端同时高频发送小数据包（每个客户端100条）
+Function: Verify 10 clients simultaneously sending small data packets at high frequency (100 per client)
 
-# 进入测试脚本目录
+```bash
+# Enter test script directory
 cd test
 
-# 加执行权限
+# Add execute permission
 chmod +x test_high_concurrency.sh
 
-# 执行测试
+# Execute test
 ./test_high_concurrency.sh
+```
 
-# 测试成功输出示例（无❌回显丢失）：
+Test success output example (no ❌ echo loss):
+```
 Client 1: Msg 1 ✅
 Client 2: Msg 1 ✅
 ...
 Client 10: Msg 100 ✅
-===== 高并发测试完成：10 客户端 × 100 消息 =====
+===== High concurrency test complete: 10 clients × 100 messages =====
+```
 
-5.3 大文件传输测试
+### 5.3 Large File Transmission Test
 
-### 功能：验证单个客户端发送MB级大文件的完整性（默认10MB）
+Function: Verify integrity of MB-level large file transmission by a single client (default 10MB)
 
-# 进入测试脚本目录
+```bash
+# Enter test script directory
 cd test
 
-# 加执行权限
+# Add execute permission
 chmod +x test_big_file.sh
 
-# 执行测试（脚本会自动生成10MB测试文件并验证回显）
+# Execute test (script will automatically generate 10MB test file and verify echo)
 ./test_big_file.sh
+```
 
-# 测试成功输出示例：
-✅ 大文件生成成功（10MB）
-✅ 文件发送完成，开始验证回显...
-✅ 原文件与回显文件MD5一致，数据无丢失！
-===== 大文件传输测试完成 =====
+Test success output example:
+```
+✅ Large file generated successfully (10MB)
+✅ File transmission complete, starting echo verification...
+✅ Original file and echoed file MD5 match, no data loss!
+===== Large file transmission test complete =====
+```
 
-5.4 测试辅助监控命令
+### 5.4 Test Auxiliary Monitoring Commands
 
-# 1. 实时监控服务器连接数（替换8080为实际端口）
+```bash
+# 1. Real-time monitor server connections (replace 8080 with actual port)
 watch -n 1 "netstat -anp | grep :8080 | grep ESTABLISHED | wc -l"
 
-# 2. 实时监控服务器CPU/内存占用（替换PID为服务器进程ID）
-ps -ef | grep proxy_server | grep -v grep  # 查看PID
+# 2. Real-time monitor server CPU/memory usage (replace PID with server process ID)
+ps -ef | grep proxy_server | grep -v grep  # Check PID
 top -p PID
 
-# 3. 实时过滤服务器日志（若日志输出到文件）
-tail -f 日志文件路径 | grep -E "New client|send:|disconnected"
+# 3. Real-time filter server logs (if logs output to file)
+tail -f log_file_path | grep -E "New client|send:|disconnected"
+```
 
-六、常见问题与解决方案
+## 6. Common Issues and Solutions
 
-错误现象
+| Error Phenomenon | Core Cause | Solution |
+|------------------|------------|----------|
+| Build error: 'LOG_DEBUG' was not declared in this scope | Log module has no LOG_DEBUG macro, undefined macro introduced during previous optimization | Replace all LOG_DEBUG with LOG_INFO (refer to epoll_io.cpp optimization) |
+| Build error: 'fcntl' was not declared in this scope | Missing fcntl function header file `<fcntl.h>` | Add `#include <fcntl.h>` in main.cpp |
+| Script error: usleep: command not found | usleep deprecated in some systems, poor compatibility | Replace `usleep 10000` with `sleep 0.01` (equivalent to 10ms) |
+| Script error: flock: bad file descriptor | Temporary lock file cross-process access failure | Use "independent file recording results + summary statistics" (refer to test_multi_conn.sh optimization) |
+| Multi-client test does not finish output, no error | Concurrent output competing for stdout, or system resource limits | 1. Execute `ulimit -n 10240` to increase file descriptors; 2. Use optimized test script |
+| Server startup error: Too many open files | File descriptor limit insufficient | Execute `ulimit -n 10240` before startup (temporary), or modify `/etc/security/limits.conf` for permanent increase |
 
-核心原因
+## 7. Module Integration Instructions
 
-解决方案
+### 7.1 External Interface
 
-编译报错：‘LOG_DEBUG’ was not declared in this scope
+The core external interface of this proxy module is the I/O engine factory function. Other modules can create I/O engines through the following interface:
 
-日志模块无LOG_DEBUG宏，此前优化时引入未定义宏
-
-将所有LOG_DEBUG替换为LOG_INFO（参考epoll_io.cpp优化）
-
-编译报错：‘fcntl’ was not declared in this scope
-
-缺少fcntl函数头文件<fcntl.h>
-
-在main.cpp中添加#include <fcntl.h>
-
-脚本报错：usleep：未找到命令
-
-usleep在部分系统中被废弃，兼容性差
-
-将usleep 10000替换为sleep 0.01（10毫秒等价）
-
-脚本报错：flock: 错误的文件描述符
-
-临时锁文件跨进程访问失效
-
-改用“独立文件记录结果+汇总统计”（参考test_multi_conn.sh优化）
-
-多客户端测试未输出完，无报错
-
-并发输出抢占stdout，或系统资源限制
-
-1. 执行ulimit -n 10240提升文件描述符；2. 用优化后的测试脚本
-
-服务器启动报错：Too many open files
-
-文件描述符上限不足
-
-启动前执行ulimit -n 10240（临时），或修改/etc/security/limits.conf永久提升
-
-七、模块对接说明
-
-7.1 对外接口
-
-本代理模块核心对外接口为IO引擎工厂函数，其他模块可通过以下接口创建IO引擎：
-
-// 头文件：#include "io_engine/io_engine.h"
+```cpp
+// Header file: #include "io_engine/io_engine.h"
 IOEngine* create_io_engine(IOModelType model);
-// 参数：IO_MODEL_EPOLL/IO_MODEL_SELECT_POLL/IO_MODEL_IO_URING
-// 返回值：IOEngine指针（需手动销毁）
+// Parameter: IO_MODEL_EPOLL/IO_MODEL_SELECT_POLL/IO_MODEL_IO_URING
+// Return value: IOEngine pointer (needs manual destruction)
+```
 
-7.2 回调函数定义
+### 7.2 Callback Function Definition
 
-数据读写回调函数类型（其他模块可自定义回调逻辑）：
+Data read/write callback function type (other modules can customize callback logic):
 
-// 头文件：#include "io_engine/io_engine.h"
+```cpp
+// Header file: #include "io_engine/io_engine.h"
 typedef std::function<void(int fd, EventType_ event)> EventCallback;
-// 参数1：客户端文件描述符；参数2：事件类型（EVENT_READ/EVENT_WRITE）
+// Parameter 1: Client file descriptor; Parameter 2: Event type (EVENT_READ/EVENT_WRITE)
+```
 
-7.3 集成建议
+### 7.3 Integration Suggestions
 
-- 其他模块如需集成代理功能，可直接调用create_io_engine创建IO引擎，注册自定义回调函数；
+- If other modules need to integrate proxy functionality, they can directly call `create_io_engine` to create an I/O engine and register custom callback functions;
 
-- 默认监听8080端口，可在main.cpp中修改htons(8080)调整端口；
+- Listens on port 8080 by default, can modify `htons(8080)` in main.cpp to adjust port;
 
-- 日志模块支持LOG_INFO/LOG_ERROR/LOG_FATAL，可在common/log.h中扩展日志级别。
+- Log module supports `LOG_INFO/LOG_ERROR/LOG_FATAL`, can extend log levels in `common/log.h`.
 
-八、注意事项
+## 8. Notes
 
-1. 系统资源限制（ulimit/sysctl）为临时生效，重启终端后需重新执行；如需永久生效，可修改/etc/security/limits.conf和/etc/sysctl.conf；
+1. System resource limits (ulimit/sysctl) are temporary, need to be re-executed after terminal restart; for permanent effect, modify `/etc/security/limits.conf` and `/etc/sysctl.conf`;
 
-2. io_uring模型需Linux内核≥5.1，低版本内核建议使用epoll模型；
+2. The io_uring model requires Linux kernel ≥5.1, low kernel versions should use epoll model;
 
-3. 测试脚本仅用于功能验证，实际部署时可删除test目录；
+3. Test scripts are only for functional verification, can delete test directory in actual deployment;
 
-4. 服务器默认前台运行，部署时可通过nohup ./proxy_server &改为后台运行。
+4. Server runs in foreground by default, can change to background running with `nohup ./proxy_server &` during deployment.
 
+## Future Enhancements
 
+- Support UDP protocol proxy (currently only supports TCP);
 
-- 支持UDP协议代理（当前仅支持TCP）；
+- Add log persistence functionality (currently only outputs to terminal);
 
-- 添加日志持久化功能（当前仅输出到终端）；
+- Support configuration files (dynamically adjust port, I/O model, concurrency limits, etc.);
 
-- 支持配置文件（动态调整端口、IO模型、并发上限等）；
+- Add monitoring panel (real-time display of connections, throughput, etc.).
 
-- 添加监控面板（实时显示连接数、吞吐量等指标）。
+## Additional: Step-by-step Source Build Installation of liburing
 
-# 补充：分步源码编译安装 liburing
-# 克隆源码（国内可加镜像加速，默认仓库也可）
+```bash
+# Clone source (can add mirror acceleration for domestic access, default repo also works)
 git clone https://github.com/axboe/liburing.git
-cd liburing  # 进入源码目录
-步骤 3：编译 + 安装（系统级部署）
-bash
-运行
-# 初始化构建配置（生成Makefile）
+cd liburing  # Enter source directory
+
+# Step 3: Compile + Install (system-level deployment)
+# Initialize build configuration (generate Makefile)
 ./configure
 
-# 编译（-j4：用4线程加速，根据CPU核心数调整）
+# Compile (-j4: accelerate with 4 threads, adjust according to CPU cores)
 make -j4
 
-# 安装到系统目录（默认/usr/local，包含头文件+库文件）
+# Install to system directory (default /usr/local, includes header files + library files)
 sudo make install
-步骤 4：配置系统动态库路径（关键）
-源码安装的 liburing 库在 /usr/local/lib，系统默认不识别，需手动配置：
-bash
-运行
-# 写入库路径到系统配置文件
+```
+
+# Step 4: Configure system dynamic library path (critical)
+```bash
+# The source-installed liburing library is in /usr/local/lib, system does not recognize by default, need manual configuration:
+# Write library path to system configuration file
 sudo sh -c 'echo "/usr/local/lib" > /etc/ld.so.conf.d/liburing.conf'
 
-# 刷新动态库缓存（让系统识别新安装的liburing）
+# Refresh dynamic library cache (make system recognize newly installed liburing)
 sudo ldconfig
-步骤 5：验证安装成功
-bash
-运行
-# 检查liburing版本（输出版本号如2.5即成功）
+
+# Step 5: Verify installation success
+```bash
+# Check liburing version (output version number like 2.5 means success) 
 pkg-config --modversion liburing
-
-
+```
